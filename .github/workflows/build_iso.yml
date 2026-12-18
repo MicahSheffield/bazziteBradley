@@ -169,17 +169,19 @@ jobs:
           echo "iso-upload-dir=${ISO_UPLOAD_DIR}" >> $GITHUB_OUTPUT
 
       - name: Setup Cosign
-        if: secrets.SIGNING_SECRET != ''
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
         with:
           cosign-release: 'v2.6.5'
 
       - name: Sign ISO
-        if: secrets.SIGNING_SECRET != ''
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_SECRET }}
           ISO_UPLOAD_DIR: ${{ steps.upload-directory.outputs.iso-upload-dir }}
         run: |
+          if [ -z "${SIGNING_KEY:-}" ]; then
+            echo "SIGNING_SECRET not set; skipping ISO signing."
+            exit 0
+          fi
           for iso in ${ISO_UPLOAD_DIR}/*.iso; do
             cosign sign-blob -y --key env://SIGNING_KEY "$iso" --output-signature "${iso}.sig"
           done
@@ -216,7 +218,7 @@ jobs:
           overwrite: true
 
       - name: Upload ISOs and Checksum to R2
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && secrets.R2_ACCESS_KEY_ID != ''
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         shell: bash
         env:
           RCLONE_CONFIG_R2_TYPE: s3
@@ -227,6 +229,10 @@ jobs:
           RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           SOURCE_DIR: ${{ steps.upload-directory.outputs.iso-upload-dir }}
         run: |
+          if [ -z "${RCLONE_CONFIG_R2_ACCESS_KEY_ID:-}" ]; then
+            echo "R2 secrets not set; skipping R2 upload."
+            exit 0
+          fi
           sudo apt-get update
           sudo apt-get install -y rclone
           rclone copy $SOURCE_DIR R2:bazzite
