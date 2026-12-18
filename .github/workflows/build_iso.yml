@@ -37,7 +37,7 @@ jobs:
       - name: Compute matrix
         id: matrix
         run: |
-          echo "matrix=$(jq -cn --argjson img "$(./build.py images)" '{image_name: $img}')" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -cn --argjson img '["bazzite"]' '{image_name: $img}')" >> "$GITHUB_OUTPUT"
 
   build-iso:
     needs: compute-matrix

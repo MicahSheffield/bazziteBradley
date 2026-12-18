@@ -75,7 +75,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Compute matrix
         id: matrix
-        run: echo "matrix=$(./build.py matrix)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(./build.py matrix | jq -c '[.[] | select(.image == "bazzite")]')" >> "$GITHUB_OUTPUT"
       - name: Generate version tag
         id: version
         run: |
