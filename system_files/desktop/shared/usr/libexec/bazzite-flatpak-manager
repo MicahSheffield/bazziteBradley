@@ -30,6 +30,12 @@ fi
 flatpak remote-add --if-not-exists --system flathub /etc/flatpak/remotes.d/flathub.flatpakrepo || :
 flatpak remote-modify --system --enable flathub || :
 
+# Ensure ArtCraft OCI remote is enabled
+if [[ -f /etc/flatpak/remotes.d/artcraft-oci.flatpakrepo ]]; then
+  flatpak remote-add --if-not-exists --system artcraft-oci /etc/flatpak/remotes.d/artcraft-oci.flatpakrepo || :
+  flatpak remote-modify --system --enable artcraft-oci || :
+fi
+
 # Disable fedora flatpak remote
 flatpak remote-modify --disable fedora || :
 flatpak remote-modify --disable fedora-testing || :

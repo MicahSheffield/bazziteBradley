@@ -58,6 +58,13 @@ dnf5 -y config-manager \
     --overwrite \
     --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
 
+# -- Add ArtCraft repository --
+echo "==> Adding ArtCraft repository..."
+dnf5 -y config-manager \
+    addrepo \
+    --overwrite \
+    --from-repofile=https://getartcraft.com/rpm/artcraft.repo
+
 # -- Enable negativo17 multimedia repository --
 echo "==> Enabling negativo17 multimedia repository..."
 dnf5 config-manager enable 'fedora-multimedia*'

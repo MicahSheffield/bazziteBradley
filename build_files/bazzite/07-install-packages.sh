@@ -127,6 +127,13 @@ dnf5 -y swap \
 dnf5 -y install \
     cardwire-gui
 
+# -- Install ArtCraft --
+# Bundle ArtCraft Studio and ArtCraft Launcher from the ArtCraft repository.
+echo "==> Installing ArtCraft..."
+dnf5 -y install \
+    artcraft \
+    artcraft-launcher
+
 # -- Disable unnecessary services --
 # Mask services that are not needed on the Bazzite image.
 echo "==> Disabling unnecessary services..."

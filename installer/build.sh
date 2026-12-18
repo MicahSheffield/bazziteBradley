@@ -19,6 +19,7 @@ mount -o remount,rw /proc/sys
 
 # Install flatpaks
 curl --retry 3 -Lo /etc/flatpak/remotes.d/flathub.flatpakrepo https://dl.flathub.org/repo/flathub.flatpakrepo
+curl --retry 3 -Lo /etc/flatpak/remotes.d/artcraft-oci.flatpakrepo https://getartcraft.com/artcraft-oci.flatpakrepo
 xargs -r flatpak install -y --noninteractive <"/src/$FLATPAK_DIR_SHORTNAME/flatpaks"
 
 # Pull the container image to be installed

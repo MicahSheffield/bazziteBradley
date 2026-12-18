@@ -125,6 +125,7 @@ assign_chunk ublue-os quarterly \
 
 assign_chunk ublue-os-config yearly \
     /etc/flatpak/remotes.d/flathub.flatpakrepo \
+    /etc/flatpak/remotes.d/artcraft-oci.flatpakrepo \
     /usr/lib/dracut/dracut.conf.d/10-compression.conf \
     /usr/lib/systemd/system/bootc-update-ca-trust.service \
     /usr/lib/systemd/system/bootc-update-crypto-policies.service \

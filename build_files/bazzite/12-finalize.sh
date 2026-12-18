@@ -154,6 +154,8 @@ echo "==> Configuring Flatpak..."
 mkdir -p /etc/flatpak/remotes.d
 curl --fail --retry 3 --retry-all-errors -Lo /etc/flatpak/remotes.d/flathub.flatpakrepo \
     https://dl.flathub.org/repo/flathub.flatpakrepo
+curl --fail --retry 3 --retry-all-errors -Lo /etc/flatpak/remotes.d/artcraft-oci.flatpakrepo \
+    https://getartcraft.com/artcraft-oci.flatpakrepo
 
 # -- Configure systemd services --
 echo "==> Configuring systemd services..."
