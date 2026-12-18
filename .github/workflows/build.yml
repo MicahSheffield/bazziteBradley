@@ -386,7 +386,7 @@ jobs:
             echo "digest=${digest}" >> "$GITHUB_OUTPUT"
 
       - name: Sign container image
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && secrets.SIGNING_SECRET != ''
         run: ./build.py sign --ref "${{ steps.resolve.outputs.output_image }}@${{ steps.push.outputs.digest }}"
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
@@ -413,7 +413,7 @@ jobs:
           echo "sbom_digest=${sbom_digest}" >> "$GITHUB_OUTPUT"
 
       - name: Sign SBOM OCI Artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && secrets.SIGNING_SECRET != ''
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
         run: ./build.py sign --ref "${{ steps.resolve.outputs.output_image }}@${{ steps.upload-sbom.outputs.sbom_digest }}"
