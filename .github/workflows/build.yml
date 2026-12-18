@@ -64,7 +64,7 @@ jobs:
   # image lands on the same tag even if only some of them already have it.
   compute-matrix:
     name: Compute build matrix
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -89,7 +89,7 @@ jobs:
   push-ghcr:
     name: Make
     needs: [compute-matrix, shellcheck, just-syntax-check]
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     continue-on-error: false
     permissions:
       actions: read
@@ -470,7 +470,7 @@ jobs:
 
   kickoff_gamemode_news:
     name: Build Game Mode Announcements
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     needs: [generate_release]
     if: github.repository == 'ublue-os/bazzite' && github.event_name != 'pull_request'
     steps:
